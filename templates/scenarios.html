@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Scenarios</h1><p class="sub">Ten typical requests and the decision taken for each.</p>
+<div class="card"><table><tr><th>Scenario</th><th>User</th><th>Device</th><th>Resource</th><th>Decision</th><th>Risk</th><th>Why</th></tr>
+{% for n,r,d in rows %}<tr><td>{{ n }}</td><td class="mono">{{ r.user }}</td><td class="mono">{{ r.device }}</td><td>{{ r.resource }}:{{ r.action }}</td><td><b class="{{ d.decision }}">{{ {'allow':'allow','deny':'deny','step_up':'step-up'}[d.decision] }}</b></td><td>{{ d.risk }}</td><td class="muted">{{ d.reasons|join('; ') }}</td></tr>{% endfor %}</table></div>{% endblock %}

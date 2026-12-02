@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1>Access simulator</h1><p class="sub">Build a request and see how the policy decision point evaluates identity, device, context and risk.</p>
+<form method="post" class="card sim">
+<label>User<select name="user">{% for u,v in D.users.items() %}<option value="{{u}}" {{ 'selected' if u==r.user }}>{{ v.name }} ({{ v.roles|join(',') }})</option>{% endfor %}</select></label>
+<label>Device<select name="device">{% for k in D.devices %}<option {{ 'selected' if k==r.device }}>{{k}}</option>{% endfor %}</select></label>
+<label>Resource<select name="resource">{% for k,v in D.resources.items() %}<option value="{{k}}" {{ 'selected' if k==r.resource }}>{{ v.name }} · {{ v.sensitivity }}</option>{% endfor %}</select></label>
+<label>Action<select name="action"><option {{ 'selected' if r.action=='read' }}>read</option><option {{ 'selected' if r.action=='write' }}>write</option><option {{ 'selected' if r.action=='run' }}>run</option></select></label>
+<label>Country<input name="country" value="{{ r.country }}" maxlength="2"></label><label>Hour (0–23)<input name="hour" type="number" min="0" max="23" value="{{ r.hour }}"></label>
+<label>Minutes since MFA (empty = none)<input name="mfa_age_min" value="{{ '' if r.mfa_age_min is none else r.mfa_age_min }}"></label>
+<div class="row" style="align-self:end"><label class="row"><input type="checkbox" name="new_device" {{ 'checked' if r.new_device }}> new device</label><label class="row"><input type="checkbox" name="impossible_travel" {{ 'checked' if r.impossible_travel }}> impossible travel</label></div>
+<div style="grid-column:1/-1"><button class="btn">Evaluate request</button></div></form>
+<div class="grid g2" style="margin-top:14px"><div class="card"><small class="muted mono">DECISION</small><div class="dec {{ d.decision }}">{{ {'allow':'✓ allow','deny':'✗ deny','step_up':'↑ step-up MFA'}[d.decision] }}</div>
+<p>{{ d.reasons|join(' · ') }}</p><div class="kpi"><small>Risk score</small><div class="bar"><i style="width:{{ d.risk }}%;{{ 'background:var(--red)' if d.risk>=60 else '' }}"></i></div><span>{{ d.risk }}/100</span></div>
+{% if tok %}<p class="muted" style="margin-top:14px">Signed access token (valid 5 min, only for <b>{{ r.resource }}</b>):</p><pre>{{ tok }}</pre>{% endif %}</div>
+<div class="card"><h2>Checks</h2>{% for n,ok,detail in d.checks %}<div class="chk"><span class="{{ 'ok' if ok else 'bad' }}">{{ '✓' if ok else '✗' }}</span><div><b>{{ n }}</b><br><span class="muted">{{ detail }}</span></div></div>{% endfor %}</div></div>{% endblock %}

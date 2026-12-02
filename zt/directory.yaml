@@ -1,0 +1,24 @@
+# Sample directory for a fictional company. Users, devices, resources and the role → permission model.
+users:
+  anna:   {name: Anna Ferri,   dept: finance,     roles: [finance-analyst], mfa: true,  home_country: IT, status: active}
+  marco:  {name: Marco Rossi,  dept: engineering, roles: [developer],       mfa: true,  home_country: IT, status: active}
+  giulia: {name: Giulia Neri,  dept: it,          roles: [it-admin],        mfa: true,  home_country: IT, status: active}
+  luca:   {name: Luca Bruno,   dept: sales,       roles: [sales],           mfa: false, home_country: IT, status: active}
+  ex.emp: {name: Former Employee, dept: finance,  roles: [finance-analyst], mfa: true,  home_country: IT, status: disabled}
+devices:
+  LAP-ANNA-01: {owner: anna,   managed: true,  compliant: true,  encrypted: true,  os_patched: true}
+  LAP-MARCO-01: {owner: marco, managed: true,  compliant: true,  encrypted: true,  os_patched: true}
+  LAP-GIULIA-01: {owner: giulia, managed: true, compliant: true, encrypted: true,  os_patched: true}
+  PHONE-LUCA: {owner: luca,    managed: false, compliant: false, encrypted: true,  os_patched: false}
+  UNKNOWN:    {owner: null,    managed: false, compliant: false, encrypted: false, os_patched: false}
+roles:
+  finance-analyst: [erp:read, erp:write, reports:read, wiki:read]
+  developer:       [git:read, git:write, ci:run, wiki:read]
+  it-admin:        [admin-console:write, wiki:read, git:read]
+  sales:           [crm:read, crm:write, wiki:read]
+resources:
+  erp:           {name: ERP (finance),   sensitivity: high,   require_managed_device: true,  business_hours: true,  countries: [IT, EE, BR]}
+  admin-console: {name: Admin console,   sensitivity: critical, require_managed_device: true, business_hours: false, countries: [IT], max_mfa_age_min: 15}
+  git:           {name: Source code,     sensitivity: high,   require_managed_device: true,  business_hours: false, countries: [IT, EE, BR]}
+  crm:           {name: CRM,             sensitivity: medium, require_managed_device: false, business_hours: false, countries: [IT, EE, BR, ES, FR]}
+  wiki:          {name: Internal wiki,   sensitivity: low,    require_managed_device: false, business_hours: false, countries: null}
